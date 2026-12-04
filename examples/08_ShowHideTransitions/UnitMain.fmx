@@ -1,0 +1,169 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Show, Hide & Tint Transitions'
+  ClientHeight = 440
+  ClientWidth = 740
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Size.Width = 740.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show, Hide  Color Tint Transitions'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Test FadeIn/Out, PopIn/Out, SlideIn/Out, and ColorTo on a card.'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object NotificationCard: TRectangle
+    Fill.Color = xFF2563EB
+    Position.X = 190.000000000000000000
+    Position.Y = 140.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 18.000000000000000000
+    YRadius = 18.000000000000000000
+    object CardTitle: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Payment Confirmed'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = claWhite
+      TextSettings.HorzAlign = Leading
+    end
+    object CardBody: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 64.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 
+        'Your order #4829 has been processed smoothly using TulipFluentMo' +
+        'tion.'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFFE2E8F0
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object FooterPanel: TRectangle
+    Align = Bottom
+    Fill.Color = xFF1E293B
+    Position.Y = 364.000000000000000000
+    Size.Width = 740.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object BtnFadeIn: TButton
+      Position.X = 112.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 78.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'FadeIn'
+      OnClick = BtnFadeInClick
+    end
+    object BtnFadeOut: TButton
+      Position.X = 24.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 82.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'FadeOut'
+      OnClick = BtnFadeOutClick
+    end
+    object BtnPopIn: TButton
+      Position.X = 280.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 74.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'PopIn'
+      OnClick = BtnPopInClick
+    end
+    object BtnPopOut: TButton
+      Position.X = 196.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 78.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'PopOut'
+      OnClick = BtnPopOutClick
+    end
+    object BtnSlideIn: TButton
+      Position.X = 450.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 78.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'SlideIn'
+      OnClick = BtnSlideInClick
+    end
+    object BtnSlideOut: TButton
+      Position.X = 361.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 82.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'SlideOut'
+      OnClick = BtnSlideOutClick
+    end
+    object BtnBlue: TButton
+      Position.X = 632.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 86.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Color Blue'
+      OnClick = BtnBlueClick
+    end
+    object BtnGreen: TButton
+      Position.X = 535.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Color Green'
+      OnClick = BtnGreenClick
+    end
+  end
+end

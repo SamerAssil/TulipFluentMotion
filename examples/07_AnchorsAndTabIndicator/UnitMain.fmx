@@ -1,0 +1,189 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Anchors & Tab Indicator'
+  ClientHeight = 460
+  ClientWidth = 720
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Size.Width = 720.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Motion Anchors & Tab Indicator'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 520.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Click tabs to snap indicator via GetAnchorPointX, or click boxes to test TMotionAnchor.'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object TabBar: TRectangle
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 40.000000000000000000
+    Position.Y = 104.000000000000000000
+    Size.Width = 640.000000000000000000
+    Size.Height = 58.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 12.000000000000000000
+    YRadius = 12.000000000000000000
+    object Tab1: TText
+      Position.X = 20.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Home'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      OnClick = TabClick
+    end
+    object Tab2: TText
+      Position.X = 175.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Analytics'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      OnClick = TabClick
+    end
+    object Tab3: TText
+      Position.X = 330.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Orders'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      OnClick = TabClick
+    end
+    object Tab4: TText
+      Position.X = 485.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Settings'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      OnClick = TabClick
+    end
+    object Indicator: TRectangle
+      Fill.Color = xFF38BDF8
+      Fill.Kind = Solid
+      Position.X = 50.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 80.000000000000000000
+      Size.Height = 4.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 2.000000000000000000
+      YRadius = 2.000000000000000000
+    end
+  end
+  object BoxTopLeft: TRectangle
+    Fill.Color = xFF38BDF8
+    Fill.Kind = Solid
+    Position.X = 80.000000000000000000
+    Position.Y = 230.000000000000000000
+    Size.Width = 140.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = BoxTopLeftClick
+    object LblTL: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 140.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'TopLeft'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF0F172A
+    end
+  end
+  object BoxCenter: TRectangle
+    Fill.Color = xFF34D399
+    Fill.Kind = Solid
+    Position.X = 290.000000000000000000
+    Position.Y = 230.000000000000000000
+    Size.Width = 140.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = BoxCenterClick
+    object LblC: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 140.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Center'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF0F172A
+    end
+  end
+  object BoxBottomRight: TRectangle
+    Fill.Color = xFFF472B6
+    Fill.Kind = Solid
+    Position.X = 500.000000000000000000
+    Position.Y = 230.000000000000000000
+    Size.Width = 140.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = BoxBottomRightClick
+    object LblBR: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 140.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'BottomRight'
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF0F172A
+    end
+  end
+end

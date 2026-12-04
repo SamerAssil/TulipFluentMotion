@@ -1,0 +1,78 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Interactive Seek Scrubbing'
+  ClientHeight = 420
+  ClientWidth = 720
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Size.Width = 720.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Interactive Timeline Scrubbing (.Seek)'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object ProgressText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Progress: 0%'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF38BDF8
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object HeroBox: TRectangle
+    Fill.Color = xFF38BDF8
+    Position.X = 110.000000000000000000
+    Position.Y = 165.000000000000000000
+    Size.Width = 90.000000000000000000
+    Size.Height = 90.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 16.000000000000000000
+    YRadius = 16.000000000000000000
+  end
+  object FooterPanel: TRectangle
+    Align = Bottom
+    Fill.Color = xFF1E293B
+    Position.Y = 352.000000000000000000
+    Size.Width = 720.000000000000000000
+    Size.Height = 68.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TrackBar1: TTrackBar
+      Align = Client
+      CanParentFocus = True
+      Max = 1.000000000000000000
+      Orientation = Horizontal
+      Margins.Left = 28.000000000000000000
+      Margins.Right = 28.000000000000000000
+      Size.Width = 664.000000000000000000
+      Size.Height = 19.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      OnChange = TrackBar1Change
+    end
+  end
+end

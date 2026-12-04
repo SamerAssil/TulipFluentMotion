@@ -1,0 +1,211 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Spring Physics vs Easing'
+  ClientHeight = 420
+  ClientWidth = 780
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Size.Width = 780.000000000000000000
+    Size.Height = 80.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 420.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Spring Physics vs. Standard Easing'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Compare analytical SwiftUI-style springs against standard easing.'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+    object BtnStart: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 556.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Start'
+      OnClick = BtnStartClick
+    end
+    object BtnReset: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 666.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Reset'
+      OnClick = BtnResetClick
+    end
+  end
+  object TrackEase: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 104.000000000000000000
+    Size.Width = 732.000000000000000000
+    Size.Height = 62.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object LblEase: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 135.000000000000000000
+      Size.Height = 62.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Ease (OutQuad)'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+    object BoxEase: TRectangle
+      Fill.Color = xFF94A3B8
+      Fill.Kind = Solid
+      Position.X = 160.000000000000000000
+      Position.Y = 11.000000000000000000
+      Size.Width = 40.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object TrackSmooth: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 180.000000000000000000
+    Size.Width = 732.000000000000000000
+    Size.Height = 62.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object LblSmooth: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 135.000000000000000000
+      Size.Height = 62.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Spring.Smooth'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF38BDF8
+      TextSettings.HorzAlign = Leading
+    end
+    object BoxSmooth: TRectangle
+      Fill.Color = xFF38BDF8
+      Fill.Kind = Solid
+      Position.X = 160.000000000000000000
+      Position.Y = 11.000000000000000000
+      Size.Width = 40.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object TrackSnappy: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 256.000000000000000000
+    Size.Width = 732.000000000000000000
+    Size.Height = 62.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object LblSnappy: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 135.000000000000000000
+      Size.Height = 62.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Spring.Snappy'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF34D399
+      TextSettings.HorzAlign = Leading
+    end
+    object BoxSnappy: TRectangle
+      Fill.Color = xFF34D399
+      Fill.Kind = Solid
+      Position.X = 160.000000000000000000
+      Position.Y = 11.000000000000000000
+      Size.Width = 40.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object TrackBouncy: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 332.000000000000000000
+    Size.Width = 732.000000000000000000
+    Size.Height = 62.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object LblBouncy: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 135.000000000000000000
+      Size.Height = 62.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Spring.Bouncy'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF472B6
+      TextSettings.HorzAlign = Leading
+    end
+    object BoxBouncy: TRectangle
+      Fill.Color = xFFF472B6
+      Fill.Kind = Solid
+      Position.X = 160.000000000000000000
+      Position.Y = 11.000000000000000000
+      Size.Width = 40.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+end

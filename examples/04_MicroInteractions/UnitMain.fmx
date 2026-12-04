@@ -1,0 +1,189 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Micro-Interactions One-Liners'
+  ClientHeight = 400
+  ClientWidth = 700
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Size.Width = 700.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Instant Micro-Interactions (One-Liners)'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Click any card or button to trigger single-line FMX feedback.'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object CardShake: TRectangle
+    Fill.Color = xFFEF4444
+    Fill.Kind = Solid
+    Position.X = 32.000000000000000000
+    Position.Y = 104.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardShakeClick
+    object LblShake: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Shake (Error)'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object CardPulse: TRectangle
+    Fill.Color = xFF3B82F6
+    Fill.Kind = Solid
+    Position.X = 252.000000000000000000
+    Position.Y = 104.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardPulseClick
+    object LblPulse: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Pulse (Notify)'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object CardBounce: TRectangle
+    Fill.Color = xFF10B981
+    Fill.Kind = Solid
+    Position.X = 472.000000000000000000
+    Position.Y = 104.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardBounceClick
+    object LblBounce: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Bounce'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object CardWiggle: TRectangle
+    Fill.Color = xFFF59E0B
+    Fill.Kind = Solid
+    Position.X = 32.000000000000000000
+    Position.Y = 238.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardWiggleClick
+    object LblWiggle: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Wiggle'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object CardPopIn: TRectangle
+    Fill.Color = xFF8B5CF6
+    Fill.Kind = Solid
+    Position.X = 252.000000000000000000
+    Position.Y = 238.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardPopInClick
+    object LblPopIn: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'PopIn'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object CardSlideIn: TRectangle
+    Fill.Color = xFFEC4899
+    Fill.Kind = Solid
+    Position.X = 472.000000000000000000
+    Position.Y = 238.000000000000000000
+    Size.Width = 196.000000000000000000
+    Size.Height = 110.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    OnClick = CardSlideInClick
+    object LblSlideIn: TText
+      Align = Client
+      HitTest = False
+      Size.Width = 196.000000000000000000
+      Size.Height = 110.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'SlideIn'
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+end

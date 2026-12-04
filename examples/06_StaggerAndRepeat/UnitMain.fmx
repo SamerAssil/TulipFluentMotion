@@ -1,0 +1,102 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Stagger, Delay & RepeatForever'
+  ClientHeight = 380
+  ClientWidth = 680
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Size.Width = 680.000000000000000000
+    Size.Height = 80.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Staggered Delay  RepeatForever'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 380.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Uses .Delay(), .RepeatForever(True), and .Speed().'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+    object BtnStart: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 466.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 92.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Start Wave'
+      OnClick = BtnStartClick
+    end
+    object BtnStop: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 568.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 88.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Stop'
+      OnClick = BtnStopClick
+    end
+  end
+  object Dot1: TCircle
+    Fill.Color = xFF38BDF8
+    Position.X = 180.000000000000000000
+    Position.Y = 210.000000000000000000
+    Size.Width = 44.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object Dot2: TCircle
+    Fill.Color = xFF818CF8
+    Position.X = 266.000000000000000000
+    Position.Y = 210.000000000000000000
+    Size.Width = 44.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object Dot3: TCircle
+    Fill.Color = xFFF472B6
+    Position.X = 352.000000000000000000
+    Position.Y = 210.000000000000000000
+    Size.Width = 44.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+  object Dot4: TCircle
+    Fill.Color = xFF34D399
+    Position.X = 438.000000000000000000
+    Position.Y = 210.000000000000000000
+    Size.Width = 44.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+  end
+end

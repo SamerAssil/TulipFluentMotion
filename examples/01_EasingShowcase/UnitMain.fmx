@@ -1,0 +1,356 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion - Easing Curves Showcase'
+  ClientHeight = 600
+  ClientWidth = 860
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Size.Width = 860.000000000000000000
+    Size.Height = 80.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 460.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Easing Curves Showcase'
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 24.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 540.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Click Start to animate all squares from Left to Right with different TFluentEase curves.'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+    object BtnStart: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 636.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Start'
+      OnClick = BtnStartClick
+    end
+    object BtnReset: TButton
+      Anchors = [akTop, akRight]
+      Position.X = 746.000000000000000000
+      Position.Y = 21.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 38.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Reset'
+      OnClick = BtnResetClick
+    end
+  end
+  object Track1: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 96.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl1: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Linear'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+    object Box1: TRectangle
+      Fill.Color = xFF94A3B8
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track2: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 158.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl2: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'InQuad'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF38BDF8
+      TextSettings.HorzAlign = Leading
+    end
+    object Box2: TRectangle
+      Fill.Color = xFF38BDF8
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track3: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 220.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl3: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'OutQuad'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF22D3EE
+      TextSettings.HorzAlign = Leading
+    end
+    object Box3: TRectangle
+      Fill.Color = xFF22D3EE
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track4: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 282.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl4: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'InOutCubic'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF818CF8
+      TextSettings.HorzAlign = Leading
+    end
+    object Box4: TRectangle
+      Fill.Color = xFF818CF8
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track5: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 344.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl5: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'OutExpo'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFA78BFA
+      TextSettings.HorzAlign = Leading
+    end
+    object Box5: TRectangle
+      Fill.Color = xFFA78BFA
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track6: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 406.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl6: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'OutBack'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF472B6
+      TextSettings.HorzAlign = Leading
+    end
+    object Box6: TRectangle
+      Fill.Color = xFFF472B6
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track7: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 468.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl7: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'OutElastic'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF34D399
+      TextSettings.HorzAlign = Leading
+    end
+    object Box7: TRectangle
+      Fill.Color = xFF34D399
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+  object Track8: TRectangle
+    Anchors = [akLeft, akTop, akRight]
+    Fill.Color = xFF1E293B
+    Fill.Kind = Solid
+    Position.X = 24.000000000000000000
+    Position.Y = 530.000000000000000000
+    Size.Width = 812.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFF334155
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object Lbl8: TText
+      Position.X = 16.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'OutBounce'
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFFBBF24
+      TextSettings.HorzAlign = Leading
+    end
+    object Box8: TRectangle
+      Fill.Color = xFFFBBF24
+      Fill.Kind = Solid
+      Position.X = 148.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 36.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+  end
+end
