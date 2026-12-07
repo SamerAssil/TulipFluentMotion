@@ -77,3 +77,11 @@ __recovery/
 
 # Castalia statistics file (since XE7 Castalia is distributed with Delphi)
 *.stat
+
+# Internal planning, slides, landing pages & split Community folder
+ROADMAP_CODERAGE.md
+coderage_2026_final.md
+CodeRage_2026_Slides.pptx
+TulipFluentMotion-Community/
+tulipfluentmotion-landing/
+tulipsoft-home/

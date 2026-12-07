@@ -58,6 +58,19 @@ ButtonOrder.Motion
   .Start;
 ```
 
+### 3. `TListBox` Motion (Stagger & Item Feedback)
+```pascal
+// Staggered entrance / exit for TListBox items
+ListBox1.StaggerIn(TTransitionDirection.FromRight, 45, 300);
+ListBox1.StaggerOut(TTransitionDirection.FromLeft, 35, 250);
+
+// Quick item feedback
+ListBox1.PulseItem(0);
+ListBox1.ShakeItem(1);
+ListBox1.HighlightItem(2, $6038BDF8, 450);
+```
+See `examples\09_ListBoxMotion` for a runnable demo.
+
 ---
 
 ## 📦 Community vs. Pro & Enterprise
@@ -69,6 +82,8 @@ ButtonOrder.Motion
 | **Analytical Spring Physics & Easing Curves** | ✅ | ✅ | ✅ |
 | **Core Transforms** (`Scale`, `Move`, `MoveTo`, `Rotate`, `Resize`) | ✅ | ✅ | ✅ |
 | **Core Transitions & Micro-interactions** (`Fade`, `PopIn/Out`, `SlideIn/Out`, `Shake`, `Pulse`, `Bounce`, `Wiggle`, `ColorTo`, `Tint`) | ✅ | ✅ | ✅ |
+| **`TListBox` Basic Motion** (`StaggerIn`, `StaggerOut`, `PulseItem`, `ShakeItem`, `HighlightItem`) | ✅ | ✅ | ✅ |
+| **`TListBox` Pro Suite** (SwiftUI `Insert/Remove/Move`, Accordion `Expand/Collapse`, iOS 17+ Scroll Transitions, Spring Swipe Actions, Viewport Lazy Reveal) | — | ✅ | ✅ |
 | **GPU SkSL Shaders** (`LiquidGlass`, `LiquidGlassGroup` SDF, `FrostedGlass`, `BorderBeam`, `LiquidWave`, `MeshGradient`, `DissolveBurn`, `GooeyMetaball`, Custom SkSL) | — | ✅ | ✅ |
 | **Windows 11 Native Backdrops** (`Mica`, `Acrylic`, Form DWM Transitions) | — | ✅ | ✅ |
 | **Arabic-First Typography Engine** (`TFluentGraphemeHelper`, `ShimmerText`, `Typewriter`, `CountTo`) | — | ✅ | ✅ |

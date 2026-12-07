@@ -15,6 +15,7 @@ uses
   System.Classes,
   System.Types,
   System.Math,
+  FMX.Types,
   FMX.Controls,
   Tulip.FluentMotion.Types,
   Tulip.FluentMotion.Interfaces,
@@ -38,6 +39,7 @@ type
     FLastAnchorOffsetY: Single;
     FAutoCaptureFrom: Boolean;
     FSuppressPositionUpdate: Boolean;
+    procedure ApplyPositionSafe(const AX, AY: Single);
   protected
     procedure DoAttach; override;
     procedure DoStart; override;
@@ -129,12 +131,29 @@ begin
   end;
 end;
 
+procedure TFluentScaleEffect.ApplyPositionSafe(const AX, AY: Single);
+begin
+  if not Assigned(FControl) then
+    Exit;
+
+  if FControl.Align <> TAlignLayout.None then
+  begin
+    // Update Position without triggering Parent.Realign so aligned siblings never shift
+    FControl.Position.SetPointNoChange(PointF(AX, AY));
+    TControlAccess(FControl).DoMatrixChanged(nil);
+  end
+  else
+  begin
+    FControl.Position.X := AX;
+    FControl.Position.Y := AY;
+  end;
+end;
+
 procedure TFluentScaleEffect.RestoreInitialState;
 begin
   if Assigned(FControl) then
   begin
-    FControl.Position.X := FInitialPosX;
-    FControl.Position.Y := FInitialPosY;
+    ApplyPositionSafe(FInitialPosX, FInitialPosY);
     if FAutoCaptureFrom then
     begin
       TControlAccess(FControl).Scale.X := FInitialScaleX;
@@ -157,8 +176,8 @@ procedure TFluentScaleEffect.DoStart;
 var
   AnchorPt: TPointF;
   CurScaleX, CurScaleY: Single;
+  NewX, NewY: Single;
 begin
-  PrepareLayoutOverride;
   if Assigned(FControl) then
   begin
     AnchorPt := FAnchor.ToPointF(FCustomAnchorPoint);
@@ -199,10 +218,14 @@ begin
 
       if not FSuppressPositionUpdate and ((AnchorPt.X <> 0) or (AnchorPt.Y <> 0)) then
       begin
+        NewX := FControl.Position.X;
+        NewY := FControl.Position.Y;
         if not SameValue(TControlAccess(FControl).Scale.X, CurScaleX, 0.0001) then
-          FControl.Position.X := FControl.Position.X - (FControl.Width * (TControlAccess(FControl).Scale.X - CurScaleX) * AnchorPt.X);
+          NewX := NewX - (FControl.Width * (TControlAccess(FControl).Scale.X - CurScaleX) * AnchorPt.X);
         if not SameValue(TControlAccess(FControl).Scale.Y, CurScaleY, 0.0001) then
-          FControl.Position.Y := FControl.Position.Y - (FControl.Height * (TControlAccess(FControl).Scale.Y - CurScaleY) * AnchorPt.Y);
+          NewY := NewY - (FControl.Height * (TControlAccess(FControl).Scale.Y - CurScaleY) * AnchorPt.Y);
+        if (NewX <> FControl.Position.X) or (NewY <> FControl.Position.Y) then
+          ApplyPositionSafe(NewX, NewY);
       end;
     end
     else
@@ -211,10 +234,14 @@ begin
       TControlAccess(FControl).Scale.Y := FFromScaleY;
       if not FSuppressPositionUpdate and ((AnchorPt.X <> 0) or (AnchorPt.Y <> 0)) then
       begin
+        NewX := FControl.Position.X;
+        NewY := FControl.Position.Y;
         if not SameValue(FFromScaleX, CurScaleX, 0.0001) then
-          FControl.Position.X := FControl.Position.X - (FControl.Width * (FFromScaleX - CurScaleX) * AnchorPt.X);
+          NewX := NewX - (FControl.Width * (FFromScaleX - CurScaleX) * AnchorPt.X);
         if not SameValue(FFromScaleY, CurScaleY, 0.0001) then
-          FControl.Position.Y := FControl.Position.Y - (FControl.Height * (FFromScaleY - CurScaleY) * AnchorPt.Y);
+          NewY := NewY - (FControl.Height * (FFromScaleY - CurScaleY) * AnchorPt.Y);
+        if (NewX <> FControl.Position.X) or (NewY <> FControl.Position.Y) then
+          ApplyPositionSafe(NewX, NewY);
       end;
     end;
   end;
@@ -224,6 +251,7 @@ procedure TFluentScaleEffect.DoUpdate(const AProgress: Single; const AElapsedTim
 var
   CurX, CurY: Single;
   NewOffsetX, NewOffsetY: Single;
+  NewX, NewY: Single;
   AnchorPt: TPointF;
 begin
   if not Assigned(FControl) then
@@ -239,10 +267,14 @@ begin
     begin
       NewOffsetX := -FControl.Width * (CurX - FFromScaleX) * AnchorPt.X;
       NewOffsetY := -FControl.Height * (CurY - FFromScaleY) * AnchorPt.Y;
+      NewX := FControl.Position.X;
+      NewY := FControl.Position.Y;
       if not SameValue(NewOffsetX, FLastAnchorOffsetX, 0.0) then
-        FControl.Position.X := FControl.Position.X + (NewOffsetX - FLastAnchorOffsetX);
+        NewX := NewX + (NewOffsetX - FLastAnchorOffsetX);
       if not SameValue(NewOffsetY, FLastAnchorOffsetY, 0.0) then
-        FControl.Position.Y := FControl.Position.Y + (NewOffsetY - FLastAnchorOffsetY);
+        NewY := NewY + (NewOffsetY - FLastAnchorOffsetY);
+      if (NewX <> FControl.Position.X) or (NewY <> FControl.Position.Y) then
+        ApplyPositionSafe(NewX, NewY);
       FLastAnchorOffsetX := NewOffsetX;
       FLastAnchorOffsetY := NewOffsetY;
     end;
@@ -254,18 +286,12 @@ end;
 
 procedure TFluentScaleEffect.DoFinish;
 begin
-  if Assigned(FControl) then
-  begin
-    if SameValue(TControlAccess(FControl).Scale.X, FInitialScaleX, 0.01) and
-       SameValue(TControlAccess(FControl).Scale.Y, FInitialScaleY, 0.01) then
-      RestoreLayoutOverride;
-  end;
+  // Layout alignment was never overridden, so nothing to restore
 end;
 
 procedure TFluentScaleEffect.DoReset;
 begin
   RestoreInitialState;
-  RestoreLayoutOverride;
 end;
 
 function TFluentScaleEffect.Clone: IMotionEffect;

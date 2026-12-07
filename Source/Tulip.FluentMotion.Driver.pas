@@ -242,19 +242,10 @@ begin
 end;
 
 procedure TFluentMotionDriver.ClearPhases;
-var
-  Phase: IMotionPhase;
 begin
   Stop;
   if Assigned(FPhases) then
-  begin
-    for Phase in FPhases do
-    begin
-      if not Phase.IsFinished then
-        Phase.Reset;
-    end;
     FPhases.Clear;
-  end;
   if Assigned(FPaintEffects) then
     FPaintEffects.Clear;
   FCurrentPhaseIndex := -1;

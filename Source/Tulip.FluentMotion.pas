@@ -13,6 +13,7 @@ interface
 uses
   FMX.Forms,
   FMX.Controls,
+  FMX.ListBox,
   Tulip.FluentMotion.Types,
   Tulip.FluentMotion.Interfaces,
   Tulip.FluentMotion.Phase,
@@ -20,6 +21,7 @@ uses
   Tulip.FluentMotion.Driver,
   Tulip.FluentMotion.Builder,
   Tulip.FluentMotion.Helper,
+  Tulip.FluentMotion.ListBox,
   Tulip.FluentMotion.Effect.Base,
   Tulip.FluentMotion.Effect.Scale,
   Tulip.FluentMotion.Effect.Translate,
@@ -52,6 +54,7 @@ type
 
   TFluentMotionDriver = Tulip.FluentMotion.Driver.TFluentMotionDriver;
   TFluentMotionControlHelper = class helper(Tulip.FluentMotion.Helper.TFluentMotionControlHelper) for TControl end;
+  TFluentMotionListBoxHelper = class helper(Tulip.FluentMotion.ListBox.TFluentMotionListBoxHelper) for TListBox end;
   TFluentMotionEngine = Tulip.FluentMotion.Engine.TFluentMotionEngine;
 
 implementation

@@ -93,33 +93,15 @@ begin
     Exit;
   if Assigned(FControl) then
   begin
-    // If control is not visible, ensure it is visible so fade is visually rendered
-    if not FControl.Visible then
+    // If control is not visible and fading in, ensure it is visible so fade is visually rendered
+    if (not FControl.Visible) and (FTargetOpacity > 0.01) then
     begin
       FControl.Opacity := 0.0;
       FControl.Visible := True;
     end;
 
     if FAutoCapture then
-    begin
-      // Smart AutoCapture:
-      // 1. If Target is 1.0 (FadeIn) and current Opacity is already 1.0 (e.g. freshly created control),
-      //    the user intended to fade IN from 0.0!
-      // 2. If Target is 0.0 (FadeOut) and current Opacity is already 0.0,
-      //    the user intended to fade OUT from 1.0!
-      if (FTargetOpacity >= 0.99) and (FControl.Opacity >= 0.99) then
-      begin
-        FStartOpacity := 0.0;
-        FControl.Opacity := 0.0;
-      end
-      else if (FTargetOpacity <= 0.01) and (FControl.Opacity <= 0.01) then
-      begin
-        FStartOpacity := 1.0;
-        FControl.Opacity := 1.0;
-      end
-      else
-        FStartOpacity := FControl.Opacity;
-    end
+      FStartOpacity := FControl.Opacity
     else
     begin
       FStartOpacity := FFromOpacity;

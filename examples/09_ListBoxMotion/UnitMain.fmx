@@ -1,0 +1,115 @@
+object FormMain: TFormMain
+  Left = 0
+  Top = 0
+  Caption = 'TulipFluentMotion (CE) - TListBox Motion'
+  ClientHeight = 520
+  ClientWidth = 720
+  Fill.Color = xFF0F172A
+  Fill.Kind = Solid
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  OnCreate = FormCreate
+  object HeaderPanel: TRectangle
+    Align = Top
+    Fill.Color = xFF1E293B
+    Size.Width = 720.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object TitleText: TText
+      Position.X = 20.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 340.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'TListBox Motion (CE)'
+      TextSettings.Font.Size = 19.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFFF8FAFC
+      TextSettings.HorzAlign = Leading
+    end
+    object SubtitleText: TText
+      Position.X = 20.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 340.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'StaggerIn / StaggerOut, PulseItem, ShakeItem, HighlightItem'
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.FontColor = xFF94A3B8
+      TextSettings.HorzAlign = Leading
+    end
+  end
+  object Toolbar: TLayout
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Top = 12.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 688.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    object BtnStaggerIn: TButton
+      Align = Left
+      Margins.Right = 8.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Stagger In'
+      OnClick = BtnStaggerInClick
+    end
+    object BtnStaggerOut: TButton
+      Align = Left
+      Margins.Right = 8.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Stagger Out'
+      OnClick = BtnStaggerOutClick
+    end
+    object BtnPulse: TButton
+      Align = Left
+      Margins.Right = 8.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Pulse Item'
+      OnClick = BtnPulseClick
+    end
+    object BtnShake: TButton
+      Align = Left
+      Margins.Right = 8.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Shake Item'
+      OnClick = BtnShakeClick
+    end
+    object BtnHighlight: TButton
+      Align = Left
+      Size.Width = 110.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Highlight Item'
+      OnClick = BtnHighlightClick
+    end
+  end
+  object ListBox1: TListBox
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Size.Width = 688.000000000000000000
+    Size.Height = 372.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 5
+    DisableFocusEffect = True
+  end
+end
