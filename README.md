@@ -2,6 +2,7 @@
 
 > **Declarative Motion for Delphi FMX.**
 
+[![Version](https://img.shields.io/badge/Version-1.2.0-purple.svg)](https://github.com/SamerAssil/TulipFluentMotion/releases/tag/v1.2.0)
 [![Delphi Version](https://img.shields.io/badge/Delphi-13%20Athens%20(VER370)-crimson.svg)](https://www.embarcadero.com/products/delphi)
 [![Platform Support](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20iOS%20%7C%20macOS-blue.svg)](https://www.embarcadero.com/products/firemonkey)
 [![Memory Hygiene](https://img.shields.io/badge/Memory%20Leaks-0%20(Zero%20Leaks)-success.svg)]()
