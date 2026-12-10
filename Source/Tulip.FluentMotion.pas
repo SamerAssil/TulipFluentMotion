@@ -35,6 +35,13 @@ uses
   Tulip.FluentMotion.Effect.Wiggle,
   Tulip.FluentMotion.Effect.Resize;
 
+const
+  TULIP_FLUENT_MOTION_VERSION       = '1.2.0';
+  TULIP_FLUENT_MOTION_VERSION_MAJOR = 1;
+  TULIP_FLUENT_MOTION_VERSION_MINOR = 2;
+  TULIP_FLUENT_MOTION_VERSION_PATCH = 0;
+  TULIP_FLUENT_MOTION_EDITION       = 'CE';
+
 type
   { Re-export Core Types for convenient single-unit uses clause }
   TFluentEase = Tulip.FluentMotion.Types.TFluentEase;
