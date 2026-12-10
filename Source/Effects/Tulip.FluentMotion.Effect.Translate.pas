@@ -110,10 +110,7 @@ end;
 procedure TFluentTranslateEffect.RestoreInitialState;
 begin
   if Assigned(FControl) then
-  begin
-    FControl.Position.X := FInitialX;
-    FControl.Position.Y := FInitialY;
-  end;
+    FControl.Position.Point := PointF(FInitialX, FInitialY);
 end;
 
 procedure TFluentTranslateEffect.DoAttach;
@@ -159,31 +156,33 @@ end;
 
 procedure TFluentTranslateEffect.DoUpdate(const AProgress: Single; const AElapsedTimeSec: Single);
 var
-  CurOffsetX, CurOffsetY: Single;
+  CurOffsetX, CurOffsetY, StepX, StepY: Single;
 begin
   if not Assigned(FControl) then
     Exit;
 
   CurOffsetX := FDeltaX * AProgress;
   CurOffsetY := FDeltaY * AProgress;
+  StepX := CurOffsetX - FLastOffsetX;
+  StepY := CurOffsetY - FLastOffsetY;
 
-  if not SameValue(CurOffsetX, FLastOffsetX, 0.0) then
-    FControl.Position.X := FControl.Position.X + (CurOffsetX - FLastOffsetX);
-  if not SameValue(CurOffsetY, FLastOffsetY, 0.0) then
-    FControl.Position.Y := FControl.Position.Y + (CurOffsetY - FLastOffsetY);
+  if (StepX <> 0.0) or (StepY <> 0.0) then
+    FControl.Position.Point := PointF(FControl.Position.X + StepX, FControl.Position.Y + StepY);
 
   FLastOffsetX := CurOffsetX;
   FLastOffsetY := CurOffsetY;
 end;
 
 procedure TFluentTranslateEffect.DoFinish;
+var
+  StepX, StepY: Single;
 begin
   if Assigned(FControl) then
   begin
-    if not SameValue(FDeltaX, FLastOffsetX, 0.0) then
-      FControl.Position.X := FControl.Position.X + (FDeltaX - FLastOffsetX);
-    if not SameValue(FDeltaY, FLastOffsetY, 0.0) then
-      FControl.Position.Y := FControl.Position.Y + (FDeltaY - FLastOffsetY);
+    StepX := FDeltaX - FLastOffsetX;
+    StepY := FDeltaY - FLastOffsetY;
+    if (StepX <> 0.0) or (StepY <> 0.0) then
+      FControl.Position.Point := PointF(FControl.Position.X + StepX, FControl.Position.Y + StepY);
     FLastOffsetX := FDeltaX;
     FLastOffsetY := FDeltaY;
     if SameValue(FControl.Position.X, FInitialX, 0.5) and SameValue(FControl.Position.Y, FInitialY, 0.5) then

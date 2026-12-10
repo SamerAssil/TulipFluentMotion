@@ -560,7 +560,7 @@ begin
         AdvanceToNextPhase(PendingComplete);
     end;
 
-    if not FIsDestroying then
+    if (not FIsDestroying) and Assigned(FPaintEffects) and (FPaintEffects.Count > 0) then
       RequestRepaint;
   finally
     FIsExecutingTick := False;

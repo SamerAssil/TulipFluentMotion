@@ -143,10 +143,7 @@ begin
     TControlAccess(FControl).DoMatrixChanged(nil);
   end
   else
-  begin
-    FControl.Position.X := AX;
-    FControl.Position.Y := AY;
-  end;
+    FControl.Position.Point := PointF(AX, AY);
 end;
 
 procedure TFluentScaleEffect.RestoreInitialState;
@@ -155,15 +152,9 @@ begin
   begin
     ApplyPositionSafe(FInitialPosX, FInitialPosY);
     if FAutoCaptureFrom then
-    begin
-      TControlAccess(FControl).Scale.X := FInitialScaleX;
-      TControlAccess(FControl).Scale.Y := FInitialScaleY;
-    end
+      TControlAccess(FControl).Scale.Point := PointF(FInitialScaleX, FInitialScaleY)
     else
-    begin
-      TControlAccess(FControl).Scale.X := FFromScaleX;
-      TControlAccess(FControl).Scale.Y := FFromScaleY;
-    end;
+      TControlAccess(FControl).Scale.Point := PointF(FFromScaleX, FFromScaleY);
   end;
 end;
 
@@ -280,8 +271,7 @@ begin
     end;
   end;
 
-  TControlAccess(FControl).Scale.X := CurX;
-  TControlAccess(FControl).Scale.Y := CurY;
+  TControlAccess(FControl).Scale.Point := PointF(CurX, CurY);
 end;
 
 procedure TFluentScaleEffect.DoFinish;

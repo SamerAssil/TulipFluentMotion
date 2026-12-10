@@ -125,15 +125,22 @@ begin
 end;
 
 procedure TFluentResizeEffect.RestoreInitialState;
+var
+  TargetW, TargetH: Single;
 begin
   if Assigned(FControl) then
   begin
-    FControl.Position.X := FInitialPosX;
-    FControl.Position.Y := FInitialPosY;
     if FAnimateWidth then
-      FControl.Width := FInitialWidth;
+      TargetW := FInitialWidth
+    else
+      TargetW := FControl.Width;
+
     if FAnimateHeight then
-      FControl.Height := FInitialHeight;
+      TargetH := FInitialHeight
+    else
+      TargetH := FControl.Height;
+
+    FControl.SetBounds(FInitialPosX, FInitialPosY, TargetW, TargetH);
   end;
 end;
 
@@ -173,7 +180,7 @@ end;
 
 procedure TFluentResizeEffect.DoUpdate(const AProgress: Single; const AElapsedTimeSec: Single);
 var
-  CurW, CurH, DeltaW, DeltaH: Single;
+  CurW, CurH, DeltaW, DeltaH, NewX, NewY: Single;
   AnchorPt: TPointF;
 begin
   if not Assigned(FControl) then
@@ -182,35 +189,34 @@ begin
   if FAnimateWidth then
     CurW := Max(0.0, FStartWidth + (FTargetWidth - FStartWidth) * AProgress)
   else
-    CurW := FStartWidth;
+    CurW := FControl.Width;
 
   if FAnimateHeight then
     CurH := Max(0.0, FStartHeight + (FTargetHeight - FStartHeight) * AProgress)
   else
-    CurH := FStartHeight;
+    CurH := FControl.Height;
 
-  DeltaW := CurW - FStartWidth;
-  DeltaH := CurH - FStartHeight;
+  NewX := FControl.Position.X;
+  NewY := FControl.Position.Y;
 
   if not FSuppressPositionUpdate then
   begin
     AnchorPt := FAnchor.ToPointF(FCustomAnchorPoint);
     if (AnchorPt.X <> 0) or (AnchorPt.Y <> 0) then
     begin
-      FControl.Position.X := FStartPosX - (DeltaW * AnchorPt.X);
-      FControl.Position.Y := FStartPosY - (DeltaH * AnchorPt.Y);
+      DeltaW := CurW - FStartWidth;
+      DeltaH := CurH - FStartHeight;
+      NewX := FStartPosX - (DeltaW * AnchorPt.X);
+      NewY := FStartPosY - (DeltaH * AnchorPt.Y);
     end;
   end;
 
-  if FAnimateWidth then
-    FControl.Width := CurW;
-  if FAnimateHeight then
-    FControl.Height := CurH;
+  FControl.SetBounds(NewX, NewY, CurW, CurH);
 end;
 
 procedure TFluentResizeEffect.DoFinish;
 var
-  FinalW, FinalH, DeltaW, DeltaH: Single;
+  FinalW, FinalH, DeltaW, DeltaH, NewX, NewY: Single;
   AnchorPt: TPointF;
 begin
   if not Assigned(FControl) then
@@ -219,30 +225,29 @@ begin
   if FAnimateWidth then
     FinalW := FTargetWidth
   else
-    FinalW := FStartWidth;
+    FinalW := FControl.Width;
 
   if FAnimateHeight then
     FinalH := FTargetHeight
   else
-    FinalH := FStartHeight;
+    FinalH := FControl.Height;
 
-  DeltaW := FinalW - FStartWidth;
-  DeltaH := FinalH - FStartHeight;
+  NewX := FControl.Position.X;
+  NewY := FControl.Position.Y;
 
   if not FSuppressPositionUpdate then
   begin
     AnchorPt := FAnchor.ToPointF(FCustomAnchorPoint);
     if (AnchorPt.X <> 0) or (AnchorPt.Y <> 0) then
     begin
-      FControl.Position.X := FStartPosX - (DeltaW * AnchorPt.X);
-      FControl.Position.Y := FStartPosY - (DeltaH * AnchorPt.Y);
+      DeltaW := FinalW - FStartWidth;
+      DeltaH := FinalH - FStartHeight;
+      NewX := FStartPosX - (DeltaW * AnchorPt.X);
+      NewY := FStartPosY - (DeltaH * AnchorPt.Y);
     end;
   end;
 
-  if FAnimateWidth then
-    FControl.Width := FinalW;
-  if FAnimateHeight then
-    FControl.Height := FinalH;
+  FControl.SetBounds(NewX, NewY, FinalW, FinalH);
 
   RestoreLayoutOverride;
 end;
