@@ -60,6 +60,11 @@ type
     FStiffness: Single;       // Angular frequency squared
     FDamping: Single;         // Damping coefficient
     FMass: Single;
+    FW0: Single;              // Precomputed angular frequency
+    FDampedW: Single;         // Precomputed damped frequency
+    FDecayRate: Single;       // Precomputed -dampingFraction * w0
+    FSinCoeff: Single;        // Precomputed (dampingFraction * w0) / dampedW
+    FDampingRegime: Byte;     // 0=Under, 1=Critical, 2=Over
   public
     constructor Create(const AResponse: Single; const ADampingFraction: Single; const AMass: Single = 1.0);
 
@@ -195,19 +200,37 @@ implementation
 { TFluentSpring }
 
 constructor TFluentSpring.Create(const AResponse: Single; const ADampingFraction: Single; const AMass: Single);
-var
-  W0: Single;
 begin
   FMass := Max(0.01, AMass);
   FResponse := Max(0.05, AResponse);
   FDampingFraction := Max(0.0, ADampingFraction);
 
   // Angular frequency (w0 = 2 * pi / response)
-  W0 := (2.0 * Pi) / FResponse;
+  FW0 := (2.0 * Pi) / FResponse;
   // Stiffness (k = m * w0^2)
-  FStiffness := FMass * Sqr(W0);
+  FStiffness := FMass * Sqr(FW0);
   // Damping (c = 2 * m * dampingFraction * w0)
-  FDamping := 2.0 * FMass * FDampingFraction * W0;
+  FDamping := 2.0 * FMass * FDampingFraction * FW0;
+  FDecayRate := -FDampingFraction * FW0;
+
+  if FDampingFraction < 0.999 then
+  begin
+    FDampingRegime := 0;
+    FDampedW := FW0 * Sqrt(1.0 - Sqr(FDampingFraction));
+    FSinCoeff := (FDampingFraction * FW0) / FDampedW;
+  end
+  else if FDampingFraction <= 1.001 then
+  begin
+    FDampingRegime := 1;
+    FDampedW := 0.0;
+    FSinCoeff := 0.0;
+  end
+  else
+  begin
+    FDampingRegime := 2;
+    FDampedW := FW0 * Sqrt(Sqr(FDampingFraction) - 1.0);
+    FSinCoeff := (FDampingFraction * FW0) / FDampedW;
+  end;
 end;
 
 class function TFluentSpring.Smooth: TFluentSpring;
@@ -232,36 +255,29 @@ end;
 
 function TFluentSpring.Solve(const AElapsedTimeSec: Single): Single;
 var
-  T, W0, DampedW, Decay, CosTerm, SinTerm: Single;
+  Decay, SinTerm, CosTerm, Angle: Single;
 begin
   if AElapsedTimeSec <= 0.0 then
     Exit(0.0);
 
-  T := AElapsedTimeSec;
-  W0 := Sqrt(FStiffness / FMass);
-
-  if FDampingFraction < 1.0 then
-  begin
-    // Under-damped (harmonic oscillation with decay)
-    DampedW := W0 * Sqrt(1.0 - Sqr(FDampingFraction));
-    Decay := Exp(-FDampingFraction * W0 * T);
-    CosTerm := Cos(DampedW * T);
-    SinTerm := Sin(DampedW * T);
-    // Position from 0 to 1
-    Result := 1.0 - Decay * (CosTerm + ((FDampingFraction * W0) / DampedW) * SinTerm);
-  end
-  else if SameValue(FDampingFraction, 1.0, 0.001) then
-  begin
-    // Critically damped (fastest return without oscillation)
-    Decay := Exp(-W0 * T);
-    Result := 1.0 - Decay * (1.0 + W0 * T);
-  end
-  else
-  begin
-    // Over-damped (no oscillation, slower return)
-    DampedW := W0 * Sqrt(Sqr(FDampingFraction) - 1.0);
-    Decay := Exp(-FDampingFraction * W0 * T);
-    Result := 1.0 - Decay * (Cosh(DampedW * T) + ((FDampingFraction * W0) / DampedW) * Sinh(DampedW * T));
+  case FDampingRegime of
+    0: // Under-damped (harmonic oscillation with decay)
+      begin
+        Decay := Exp(FDecayRate * AElapsedTimeSec);
+        SinCos(FDampedW * AElapsedTimeSec, SinTerm, CosTerm);
+        Result := 1.0 - Decay * (CosTerm + FSinCoeff * SinTerm);
+      end;
+    1: // Critically damped (fastest return without oscillation)
+      begin
+        Decay := Exp(-FW0 * AElapsedTimeSec);
+        Result := 1.0 - Decay * (1.0 + FW0 * AElapsedTimeSec);
+      end;
+  else // Over-damped (no oscillation, slower return)
+    begin
+      Decay := Exp(FDecayRate * AElapsedTimeSec);
+      Angle := FDampedW * AElapsedTimeSec;
+      Result := 1.0 - Decay * (Cosh(Angle) + FSinCoeff * Sinh(Angle));
+    end;
   end;
 end;
 

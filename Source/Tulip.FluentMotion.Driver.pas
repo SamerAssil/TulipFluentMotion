@@ -60,6 +60,7 @@ type
     FShadowOpacity: Single;
     FLiquidWaveLevel: Single;
     function HasContinuousEffect: Boolean;
+    function IsHostVisibleOnScreen: Boolean;
     procedure AdvanceToNextPhase(out APendingComplete: TMotionCallback);
     procedure RecalculateEngineDuration;
   protected
@@ -116,6 +117,7 @@ type
 implementation
 
 uses
+  FMX.Forms,
   Tulip.FluentMotion.Engine;
 
 { TFluentMotionDriver }
@@ -266,9 +268,37 @@ begin
     FPaintEffects.Remove(AEffect);
 end;
 
+function TFluentMotionDriver.IsHostVisibleOnScreen: Boolean;
+var
+  FormObj: TCommonCustomForm;
+  AbsRect, ViewRect: TRectF;
+begin
+  if (not Assigned(FHostControl)) or (not FHostControl.Visible) or
+     (FHostControl.AbsoluteOpacity <= 0.001) then
+    Exit(False);
+
+  if Assigned(FHostControl.Root) and (FHostControl.Root.GetObject is TCommonCustomForm) then
+  begin
+    FormObj := TCommonCustomForm(FHostControl.Root.GetObject);
+    if (FormObj.ClientWidth > 0) and (FormObj.ClientHeight > 0) then
+    begin
+      AbsRect := FHostControl.AbsoluteRect;
+      AbsRect.Inflate(64.0, 64.0);
+      ViewRect := RectF(0, 0, FormObj.ClientWidth, FormObj.ClientHeight);
+      if not AbsRect.IntersectsWith(ViewRect) then
+        Exit(False);
+    end;
+  end;
+
+  Result := True;
+end;
+
 procedure TFluentMotionDriver.RequestRepaint;
 begin
   if FIsDestroying or (not Assigned(FHostControl)) then
+    Exit;
+
+  if not IsHostVisibleOnScreen then
     Exit;
 
   // Single invalidation on host control (automatically paints children including Self)
@@ -580,7 +610,7 @@ var
 begin
   inherited Paint;
 
-  if FIsDestroying or (FPaintEffects = nil) or (FPaintEffects.Count = 0) or (not Assigned(FHostControl)) then
+  if FIsDestroying or (FPaintEffects = nil) or (FPaintEffects.Count = 0) or (not Assigned(FHostControl)) or (not IsHostVisibleOnScreen) then
     Exit;
 
   R := LocalRect;

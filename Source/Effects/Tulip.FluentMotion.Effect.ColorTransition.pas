@@ -35,6 +35,7 @@ type
     FAutoCaptureFrom: Boolean;
     FTintOverlay: Boolean;
     FCurrentProgress: Single;
+    FCachedTintPaint: ISkPaint;
   protected
     procedure DoAttach; override;
     procedure DoStart; override;
@@ -200,7 +201,6 @@ end;
 
 procedure TFluentColorTransitionEffect.Paint(const ACanvas: ISkCanvas; const ARect: TRectF; const AOpacity: Single);
 var
-  LPaint: ISkPaint;
   ColRec: TAlphaColorRec;
 begin
   if not FTintOverlay then
@@ -211,10 +211,13 @@ begin
   ColRec := TAlphaColorRec(FCurrentColor);
   ColRec.A := Round(ColRec.A * AOpacity);
 
-  LPaint := TSkPaint.Create;
-  LPaint.Color := TAlphaColor(ColRec);
-  LPaint.Blender := TSkBlender.MakeMode(TSkBlendMode.SrcATop);
-  ACanvas.DrawRect(ARect, LPaint);
+  if not Assigned(FCachedTintPaint) then
+  begin
+    FCachedTintPaint := TSkPaint.Create;
+    FCachedTintPaint.Blender := TSkBlender.MakeMode(TSkBlendMode.SrcATop);
+  end;
+  FCachedTintPaint.Color := TAlphaColor(ColRec);
+  ACanvas.DrawRect(ARect, FCachedTintPaint);
 end;
 
 procedure TFluentColorTransitionEffect.PaintFMX(const ACanvas: TCanvas; const ARect: TRectF; const AOpacity: Single);
