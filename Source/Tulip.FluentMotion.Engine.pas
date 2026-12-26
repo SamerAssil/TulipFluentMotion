@@ -161,13 +161,12 @@ uses
 
 constructor TFluentWinVSyncThread.Create(const AEngine: TFluentMotionEngine);
 begin
-  inherited Create(True);
+  inherited Create(False);
   FreeOnTerminate := False;
   FEngine := AEngine;
   FWakeEvent := TEvent.Create(nil, True, False, '');
   FActive := 0;
   Priority := tpHigher;
-  Start;
 end;
 
 destructor TFluentWinVSyncThread.Destroy;
